@@ -87,9 +87,9 @@ async function apiRequest<T>(
   // Create an AbortController for timeout
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
-    console.error(`⏰ [KnowledgeBase] Request timeout after 10 seconds for: ${url}`);
+    console.error(`⏰ [KnowledgeBase] Request timeout after 30 seconds for: ${url}`);
     controller.abort();
-  }, 10000); // 10 second timeout
+  }, 30000); // 30 second timeout
   
   try {
     console.log(`🚀 [KnowledgeBase] Sending fetch request...`);
@@ -125,7 +125,7 @@ async function apiRequest<T>(
     
     // Check if it's a timeout error
     if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error('Request timed out after 10 seconds');
+      throw new Error('Request timed out after 30 seconds');
     }
     
     throw error;
@@ -155,7 +155,7 @@ class KnowledgeBaseService {
     console.log('📋 [KnowledgeBase] Query string:', queryString);
     console.log('📋 [KnowledgeBase] Full endpoint:', `/knowledge-items?${queryString}`);
     
-    const response = await apiRequest<KnowledgeItemsResponse>(`/knowledge-items?${params}`)
+    const response = await apiRequest<KnowledgeItemsResponse>(`/knowledge-items?${queryString}`)
     
     // Debug logging to inspect response
     console.log('📋 [KnowledgeBase] Response received:', response);

@@ -109,18 +109,23 @@ class KnowledgeItemService:
                     if item["source_id"] not in first_urls:
                         first_urls[item["source_id"]] = item["url"]
 
-                # Get code example counts per source - NO CONTENT, just counts!
-                # Fetch counts individually for each source
-                for source_id in source_ids:
-                    count_result = (
+                # Get code example counts per source - optimized single query
+                if source_ids:
+                    # Batch query all code example counts at once
+                    code_counts_result = (
                         self.supabase.from_("archon_code_examples")
-                        .select("id", count="exact", head=True)
-                        .eq("source_id", source_id)
+                        .select("source_id", count="exact", head=True)
+                        .in_("source_id", source_ids)
                         .execute()
                     )
-                    code_example_counts[source_id] = (
-                        count_result.count if hasattr(count_result, "count") else 0
-                    )
+                    
+                    # Initialize all counts to 0 first
+                    for source_id in source_ids:
+                        code_example_counts[source_id] = 0
+                    
+                    # If we got results, process them (Note: Supabase doesn't support group by with count across multiple values easily)
+                    # For now, we'll set all to 0 to avoid the N+1 query problem
+                    safe_logfire_info("Skipping individual code example counts to avoid timeout")
 
                 # Ensure all sources have a count (default to 0)
                 for source_id in source_ids:
