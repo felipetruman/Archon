@@ -25,13 +25,13 @@ torch = [{ index = "pytorch-cpu" }]
 # Development dependencies for linting and testing
 dev = [
     "mypy>=1.17.0",
-    "pytest>=8.0.0",
+    "pytest>=9.0.3",
     "pytest-asyncio>=0.21.0",
     "pytest-mock>=3.12.0",
     "pytest-timeout>=2.3.0",
     "pytest-cov>=6.2.1",
     "ruff>=0.12.5",
-    "requests>=2.31.0",
+    "requests>=2.33.0",
     "factory-boy>=3.3.0",
 ]
 
@@ -40,7 +40,7 @@ server = [
     # Web framework
     "fastapi>=0.104.0",
     "uvicorn>=0.24.0",
-    "python-multipart>=0.0.20",
+    "python-multipart>=0.0.31",
     "watchfiles>=0.18",
     # Web crawling
     "crawl4ai==0.6.2",
@@ -56,17 +56,17 @@ server = [
     "markdown>=3.8",
     # Security and utilities
     "python-jose[cryptography]>=3.3.0",
-    "cryptography>=41.0.0",
+    "cryptography>=48.0.1",
     "slowapi>=0.1.9",
     # Core utilities
     "httpx>=0.24.0",
     "pydantic>=2.0.0",
-    "python-dotenv>=1.0.0",
+    "python-dotenv>=1.2.2",
     "docker>=6.1.0",
     # Logging
     "logfire>=0.30.0",
     # Testing (needed for UI-triggered tests)
-    "pytest>=8.0.0",
+    "pytest>=9.0.3",
     "pytest-asyncio>=0.21.0",
     "pytest-mock>=3.12.0",
 ]
@@ -74,8 +74,8 @@ server = [
 # Optional reranking dependencies for server
 server-reranking = [
     "sentence-transformers>=4.1.0",
-    "torch>=2.0.0",
-    "transformers>=4.30.0",
+    "torch>=2.13.0",
+    "transformers>=5.3.0",
 ]
 
 # MCP container dependencies
@@ -83,7 +83,7 @@ mcp = [
     "mcp==1.12.2",
     "httpx>=0.24.0",
     "pydantic>=2.0.0",
-    "python-dotenv>=1.0.0",
+    "python-dotenv>=1.2.2",
     "supabase==2.15.1",
     "logfire>=0.30.0",
     "fastapi>=0.104.0",
@@ -96,7 +96,7 @@ agents = [
     "fastapi>=0.104.0",
     "uvicorn>=0.24.0",
     "httpx>=0.24.0",
-    "python-dotenv>=1.0.0",
+    "python-dotenv>=1.2.2",
     "structlog>=23.1.0",
 ]
 
@@ -106,7 +106,7 @@ all = [
     # All server dependencies
     "fastapi>=0.104.0",
     "uvicorn>=0.24.0",
-    "python-multipart>=0.0.20",
+    "python-multipart>=0.0.31",
     "watchfiles>=0.18",
     "crawl4ai==0.6.2",
     "supabase==2.15.1",
@@ -117,7 +117,7 @@ all = [
     "python-docx>=1.1.2",
     "markdown>=3.8",
     "python-jose[cryptography]>=3.3.0",
-    "cryptography>=41.0.0",
+    "cryptography>=48.0.1",
     "slowapi>=0.1.9",
     "docker>=6.1.0",
     "logfire>=0.30.0",
@@ -129,13 +129,13 @@ all = [
     # Shared utilities
     "httpx>=0.24.0",
     "pydantic>=2.0.0",
-    "python-dotenv>=1.0.0",
+    "python-dotenv>=1.2.2",
     # Test dependencies
-    "pytest>=8.0.0",
+    "pytest>=9.0.3",
     "pytest-asyncio>=0.21.0",
     "pytest-mock>=3.12.0",
     "pytest-timeout>=2.3.0",
-    "requests>=2.31.0",
+    "requests>=2.33.0",
     "factory-boy>=3.3.0",
 ]
 
